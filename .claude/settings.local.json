@@ -4,7 +4,16 @@
       "Bash(export TEMP=\"$USERPROFILE/AppData/Local/Temp\")",
       "Bash(export TMP=\"$USERPROFILE/AppData/Local/Temp\")",
       "Bash(export PATH=\"/d/mingw64/bin:$PATH\")",
-      "Bash(ninja -C:*)"
+      "Bash(ninja -C:*)",
+      "Bash(mkdir -p \"C:/Users/821402500liyiheng/.claude/projects/d--001-AI-Code-workshop-001-Three-mode-handheld-measuring-instrument-01-Programme-Pi-Pico-omron-c--/memory\" 2>&1)",
+      "Bash(gh repo *)",
+      "WebFetch(domain:github.com)",
+      "Bash(curl -s --insecure \"https://raw.githubusercontent.com/mvanhorn/last30days-skill/main/README.md\")",
+      "Bash(curl -s --insecure \"https://api.github.com/repos/mvanhorn/last30days-skill\")",
+      "Bash(curl -s --insecure \"https://api.github.com/repos/mvanhorn/last30days-skill/readme\")"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\821402500liyiheng\\.claude\\projects\\d--001-AI-Code-workshop-001-Three-mode-handheld-measuring-instrument-01-Programme-Pi-Pico-omron-c--"
     ]
   }
 }

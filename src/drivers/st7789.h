@@ -1,7 +1,7 @@
 // st7789.h
 // 对应 Python: st7789_lcd.py
 // 职责: ST7789 LCD 驱动（SPI1，320×240，rotation=3）
-//   引脚: SCK=GPIO10, MOSI=GPIO11, CS=GPIO9, DC=GPIO8, RST=GPIO12, BL=GPIO13
+//   引脚: SCK=GPIO10, MOSI=GPIO11, CS=GPIO15, DC=GPIO14, RST=GPIO12, BL=GPIO13
 
 #pragma once
 
@@ -15,8 +15,8 @@
 #define LCD_BAUDRATE    40000000u   // 40 MHz
 #define LCD_PIN_SCK     10
 #define LCD_PIN_MOSI    11
-#define LCD_PIN_CS      9
-#define LCD_PIN_DC      8
+#define LCD_PIN_CS      15
+#define LCD_PIN_DC      14
 #define LCD_PIN_RST     12
 #define LCD_PIN_BL      13
 

@@ -17,14 +17,15 @@ void sys_data_init() {
 
     // WiFi 配置硬编码初始化
     g_sys.wifi_count = 4;
-    strncpy(g_sys.wifi_profiles[0].ssid, "vivo X200s", 32);
-    strncpy(g_sys.wifi_profiles[0].password, "821402500", 32);
-    strncpy(g_sys.wifi_profiles[1].ssid, "wifi241", 32);
-    strncpy(g_sys.wifi_profiles[1].password, "jushi241", 32);
-    strncpy(g_sys.wifi_profiles[2].ssid, "bigdata", 32);
-    strncpy(g_sys.wifi_profiles[2].password, "jushi203", 32);
-    strncpy(g_sys.wifi_profiles[3].ssid, "HUARUIZIKONG", 32);
-    strncpy(g_sys.wifi_profiles[3].password, "huaruizikong", 32);
+
+    strncpy(g_sys.wifi_profiles[0].ssid, "wifi241", 32);
+    strncpy(g_sys.wifi_profiles[0].password, "jushi241", 32);
+    strncpy(g_sys.wifi_profiles[1].ssid, "bigdata", 32);
+    strncpy(g_sys.wifi_profiles[1].password, "jushi203", 32);
+    strncpy(g_sys.wifi_profiles[2].ssid, "HUARUIZIKONG", 32);
+    strncpy(g_sys.wifi_profiles[2].password, "huaruizikong", 32);
+    strncpy(g_sys.wifi_profiles[3].ssid, "vivo X200s", 32);
+    strncpy(g_sys.wifi_profiles[3].password, "821402500", 32);
 
     // 服务器配置硬编码初始化
     g_sys.server_count = 2;
@@ -33,7 +34,7 @@ void sys_data_init() {
     g_sys.server_profiles[0].port = 8765;
     g_sys.server_profiles[0].timeout_ms = 8000;
     strncpy(g_sys.server_profiles[1].name, "测试服务器", sizeof(g_sys.server_profiles[1].name));
-    strncpy(g_sys.server_profiles[1].ip, "10.199.71.82", sizeof(g_sys.server_profiles[1].ip));
+    strncpy(g_sys.server_profiles[1].ip, "10.6.101.209", sizeof(g_sys.server_profiles[1].ip));
     g_sys.server_profiles[1].port = 8765;
     g_sys.server_profiles[1].timeout_ms = 8000;
 

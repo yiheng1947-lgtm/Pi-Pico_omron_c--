@@ -2,7 +2,15 @@
   "permissions": {
     "allow": [
       "Bash(powershell -NoProfile -Command '$env:TEMP = $env:USERPROFILE + \"\\\\AppData\\\\Local\\\\Temp\"; $env:TMP = $env:USERPROFILE + \"\\\\AppData\\\\Local\\\\Temp\"; $env:PATH = \"D:\\\\mingw64\\\\bin;\" + $env:PATH; cd \"D:\\\\001_AI Code workshop\\\\001_Three mode handheld measuring instrument\\\\01_Programme\\\\Pi Pico_omron_c++\\\\build\"; ninja 2>&1')",
-      "Bash(powershell -NoProfile -Command '$env:TEMP = $env:USERPROFILE + \"\\\\AppData\\\\Local\\\\Temp\"; $env:TMP = $env:USERPROFILE + \"\\\\AppData\\\\Local\\\\Temp\"; $env:PATH = \"D:\\\\mingw64\\\\bin;\" + $env:PATH; cd \"D:\\\\001_AI Code workshop\\\\001_Three mode handheld measuring instrument\\\\01_Programme\\\\Pi Pico_omron_c++\\\\build\"; ninja 2>&1 | Out-String')"
+      "Bash(powershell -NoProfile -Command '$env:TEMP = $env:USERPROFILE + \"\\\\AppData\\\\Local\\\\Temp\"; $env:TMP = $env:USERPROFILE + \"\\\\AppData\\\\Local\\\\Temp\"; $env:PATH = \"D:\\\\mingw64\\\\bin;\" + $env:PATH; cd \"D:\\\\001_AI Code workshop\\\\001_Three mode handheld measuring instrument\\\\01_Programme\\\\Pi Pico_omron_c++\\\\build\"; ninja 2>&1 | Out-String')",
+      "Read(//d/001_AI Code workshop/001_Three mode handheld measuring instrument/01_Programme/Pi Pico_wind_c++/src/wind/**)",
+      "Read(//d/001_AI Code workshop/001_Three mode handheld measuring instrument/01_Programme/Pi Pico_wind_c++/src/sensors/**)",
+      "Bash(powershell -Command ' *)",
+      "Bash(powershell -Command 'Get-Content \"C:\\\\Users\\\\821402500liyiheng/.claude/settings.json\" -Raw | ConvertFrom-Json | Select-Object -ExpandProperty hooks')",
+      "Bash(powershell -Command \"Get-Content 'C:\\\\Users\\\\821402500liyiheng\\\\.claude\\\\settings.json' -Raw | ConvertFrom-Json | ConvertTo-Json -Depth 5\")"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\821402500liyiheng\\.claude"
     ]
   }
 }

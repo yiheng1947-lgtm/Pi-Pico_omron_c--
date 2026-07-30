@@ -13,13 +13,16 @@
 static volatile uint32_t s_pulse_count = 0;
 static uint32_t s_last_time_ms = 0;
 static uint32_t s_calc_start_ms = 0;
+static float s_last_display_speed = 0.0f;
 
 static float  s_speed_buf[OMRON_COL_DUTY];
 static int    s_col     = 0;
 static bool   s_filled  = false;
 
-void omron_pulse_handler(uint gpio, uint32_t events) {
-    if (gpio == OMRON_SENSOR_PIN) {
+void omron_pulse_handler(uint gpio, uint32_t events) 
+{
+    if (gpio == OMRON_SENSOR_PIN) 
+    {
         s_pulse_count++;
     }
 }
@@ -52,7 +55,7 @@ static float omron_speed_once() {
         float rpm     = (freq / (float)OMRON_PPR) * 60.0f;
         // v = D(cm) × π × rpm / 60 / 100 → m/s
         float pi      = 3.1415f;
-        speed = (g_sys.omron_d * pi * rpm) / 60.0f / 100.0f;
+        speed = (g_sys.omron_d * pi * rpm) / 100.0f;
         printf("omron: pulses=%lu elapsed=%.3f speed=%.4f\n",
                (unsigned long)pulses, elapsed, speed);
     }
@@ -85,7 +88,7 @@ void omron_read() {
         float freq = (float)pulses / elapsed;
         float rpm = (freq / (float)OMRON_PPR) * 60.0f;
         float pi = 3.1415f;
-        speed = (g_sys.omron_d * pi * rpm) / 60.0f / 100.0f;
+        speed = (g_sys.omron_d * pi * rpm) / 100.0f;
     }
     printf("omron: pulses=%lu elapsed=%.3f speed=%.4f\n",
            (unsigned long)pulses, elapsed, speed);
@@ -108,4 +111,10 @@ void omron_read() {
         s_col    = 0;
         s_filled = true;
     }
+
+    if (fabsf(g_sys.adc.speed - s_last_display_speed) >= 0.1f) {
+        s_last_display_speed = g_sys.adc.speed;
+        g_sys.adc.display_speed = roundf(g_sys.adc.speed * 10.0f) / 10.0f;
+    }
+    // 否则 display_speed 保持不变
 }

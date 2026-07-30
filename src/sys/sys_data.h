@@ -31,6 +31,7 @@ struct KeyData {
 // ----- ADC / 传感器测量值 -----
 struct AdcData {
     float speed;        // Mode2: OMRON 线速度 (m/s)
+    float display_speed;
     float sensortemp;   // 所有模式: RP2040 内置温度传感器 (°C)
     float wind;         // Mode3: 风速 (m/s)
     float temp;         // Mode1: PT1000 温度 (°C)

@@ -146,6 +146,7 @@ void hmi_lcd_init(int mode) {
 
     // 填充背景色
     st7789_fill_screen(bg);
+    st7789_fill_rect(GAP_DW_X - 20, GAP_LU_Y, 120, GAP_C_NEW * 3, bg);
 
     // 渲染静态汉字标签
     // "炉位号:" 在 (31, 38)，字符宽 48px，步进 45px
@@ -168,9 +169,11 @@ void hmi_lcd_init(int mode) {
         draw_hanzi_by_index(HANZI_SU, GAP_LU_X + 45, y2, GAP_C_NEW * 6 / 7, GAP_C_NEW, fg, bg);
 
         // "m/s" 在右侧��窄字符），宽度 16px，步进 15px
-        draw_hanzi_by_index(HANZI_M, GAP_DW_X, y2, GAP_C_NEW * 2 / 7, GAP_C_NEW, fg, bg);
-        draw_hanzi_by_index(HANZI_SLASH, GAP_DW_X + 15, y2, GAP_C_NEW * 2 / 7, GAP_C_NEW, fg, bg);
-        draw_hanzi_by_index(HANZI_S, GAP_DW_X + 30, y2, GAP_C_NEW * 2 / 7, GAP_C_NEW, fg, bg);
+        st7789_fill_rect(GAP_DW_X - 10, y2, 90, GAP_C_NEW, bg);
+        draw_hanzi_by_index(HANZI_M,     GAP_DW_X - 10, y2, GAP_C_NEW*2/7, GAP_C_NEW, fg, bg);
+        draw_hanzi_by_index(HANZI_SLASH, GAP_DW_X + 5,  y2, GAP_C_NEW*2/7, GAP_C_NEW, fg, bg);
+        draw_wlan("min", GAP_DW_X + 20, y2, GAP_E, GAP_C_WLAN, fg, bg);
+        draw_wlan("   ", GAP_DW_X + 20 + 48, y2, GAP_E, GAP_C_WLAN, fg, bg);
     } else {
         // 风速模式，"风速" 宽度 48px，步进 45px
         draw_hanzi_by_index(HANZI_XIAN, GAP_LU_X, y2, GAP_C_NEW * 6 / 7, GAP_C_NEW, fg, bg);
@@ -205,9 +208,9 @@ void hmi_digit_display(int mode) {
     } else if (mode == 2) {
         // 线速：格式 "XX.XX"
         char tmp[16], padded[16];
-        snprintf(tmp, sizeof(tmp), "%.2f", g_sys.adc.speed);
+        snprintf(tmp, sizeof(tmp), "%.1f", g_sys.adc.display_speed);
         str_pad_left(tmp, 5, padded);
-        draw_shuzi(padded, GAP_DT_X, y2, GAP_C_NEW * 3 / 7, GAP_C_NEW, fg, bg);
+        draw_shuzi(padded, GAP_DT_X - 10, y2, GAP_C_NEW * 3 / 7, GAP_C_NEW, fg, bg);
     } else {
         // 风速：格式 "XX.XX"
         char tmp[16], padded[16];
